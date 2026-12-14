@@ -1,8 +1,18 @@
+// CLS 고려한 대체 폰트 설정
+@font-face {
+  font-family: "Pretendard Fallback";
+  src: local("Arial");
+  ascent-override: 93.76%;
+  descent-override: 23.75%;
+  line-gap-override: 0%;
+  size-adjust: 101.55%;
+}
+
 body {
   height: 0;
   min-height: 100vh;
   color: #fff;
-  font-family: Pretendard, Roboto, "Noto Sans KR", sans-serif;
+  font-family: "Pretendard Variable", "Pretendard Fallback", Roboto, "Noto Sans KR", sans-serif;
 }
 
 * {
