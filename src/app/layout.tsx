@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "@/styles/globals.scss";
 import { Toaster } from "react-hot-toast";
 import Header from "@/components/Layout/Header/Header";
@@ -25,18 +26,9 @@ export const metadata: Metadata = {
   },
 };
 
-const Pretendard = localFont({
-  src: "../fonts/PretendardVariable.woff2",
-  display: "swap",
-  weight: "400 700",
-  variable: "--font-Pretendard",
-});
-
 const PyeongChangPeace = localFont({
-  src: [
-    { path: "../fonts/PyeongChangPeace-Light.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/PyeongChangPeace-Bold.woff2", weight: "700", style: "bold" },
-  ],
+  src: "../fonts/PyeongChangPeace-Bold.woff2",
+  weight: "700",
   display: "swap",
   variable: "--font-PyeongChangPeace",
 });
@@ -51,7 +43,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className={`${Pretendard.variable} ${PyeongChangPeace.variable}`}>
+    <html lang="ko" className={`${PyeongChangPeace.variable}`}>
       <body>
         <QueryProvider>
           <StarBackground />

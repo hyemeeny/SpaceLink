@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFolders } from "@/hooks/queries/useFolders";
 import { useLinksViewStore } from "@/store/useLinksViewStore";
 
@@ -7,7 +7,9 @@ const FolderList = () => {
   const { data: folders = [] } = useFolders();
   const folderId = useLinksViewStore((s) => s.folderId);
   const setFolderId = useLinksViewStore((s) => s.setFolderId);
+  const listRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<Record<string | number, HTMLButtonElement | null>>({});
+  const [fade, setFade] = useState({ left: false, right: false });
   const allFolders = [{ id: null, name: "전체" }, ...folders];
 
   useEffect(() => {
@@ -23,9 +25,31 @@ const FolderList = () => {
     }
   }, [folderId]);
 
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+
+    const updateFade = () => {
+      const left = el.scrollLeft > 1;
+      const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+      setFade((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+    };
+
+    updateFade();
+    document.fonts?.ready.then(updateFade);
+    el.addEventListener("scroll", updateFade, { passive: true });
+    const observer = new ResizeObserver(updateFade);
+    observer.observe(el);
+
+    return () => {
+      el.removeEventListener("scroll", updateFade);
+      observer.disconnect();
+    };
+  }, [folders.length]);
+
   return (
-    <div className="w-full overflow-hidden folder-scroll">
-      <div role="tablist" className="flex flex-nowrap overflow-x-auto gap-2">
+    <div className={clsx("w-full overflow-hidden folder-scroll", fade.left && "fade-left", fade.right && "fade-right")}>
+      <div ref={listRef} role="tablist" className="flex flex-nowrap overflow-x-auto gap-2">
         {allFolders.map((folder) => {
           const key = folder.id ?? "all";
           const isSelected = folderId === folder.id;

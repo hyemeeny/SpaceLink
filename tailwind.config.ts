@@ -22,8 +22,8 @@ const config = {
         sky01: "#6AE3FE",
       },
       fontFamily: {
-        Pretendard: ["var(--font-Pretendard)"],
-        pyeongChangPeace: ["var(--font-PyeongChangPeace)"],
+        sans: ["Pretendard Variable", "Pretendard Fallback", "sans-serif"],
+        pyeongChangPeace: ["var(--font-PyeongChangPeace)", "sans-serif"],
       },
       backgroundImage: {
         gradient: "linear-gradient(90.99deg, var(--tw-gradient-stops))",
