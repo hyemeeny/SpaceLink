@@ -22,7 +22,6 @@ const config = {
         sky01: "#6AE3FE",
       },
       fontFamily: {
-        sans: ["Pretendard Variable", "Pretendard Fallback", "sans-serif"],
         pyeongChangPeace: ["var(--font-PyeongChangPeace)", "sans-serif"],
       },
       backgroundImage: {
