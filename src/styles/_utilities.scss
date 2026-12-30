@@ -35,28 +35,32 @@
     .folder-scroll {
       position: relative;
 
-      &::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 24px;
-        height: 100%;
-        pointer-events: none;
-        background: linear-gradient(to right, #100725, transparent);
-        z-index: 10;
-      }
-
+      &::before,
       &::after {
         content: "";
         position: absolute;
-        right: 0;
         top: 0;
         width: 24px;
         height: 100%;
         pointer-events: none;
-        background: linear-gradient(to left, #281e41, transparent);
         z-index: 10;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+
+      &::before {
+        left: 0;
+        background: linear-gradient(to right, #100725, transparent);
+      }
+
+      &::after {
+        right: 0;
+        background: linear-gradient(to left, #281e41, transparent);
+      }
+
+      &.fade-left::before,
+      &.fade-right::after {
+        opacity: 1;
       }
     }
   }

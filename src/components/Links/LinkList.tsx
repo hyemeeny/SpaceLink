@@ -33,7 +33,7 @@ const LinkList = ({ links, isLoading, isFetching }: LinkListProps) => {
       )}
     >
       {links.map((link, index) => (
-        <LinkCard key={link.id} link={link} />
+        <LinkCard key={link.id} link={link} priority={index < 3} />
       ))}
     </ul>
   );
